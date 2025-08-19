@@ -1,0 +1,7 @@
+Node3D
+SpringArm3D
+CharacterBody3D
+CollisionShape3D
+Camera3D
+StaticBody3D
+MeshInstance3D

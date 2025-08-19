@@ -1,0 +1,55 @@
+[gd_scene load_steps=11 format=3 uid="uid://bk40v1a2hhahj"]
+
+[ext_resource type="Texture2D" uid="uid://bhtnetiedok0e" path="res://Assets/World/rocky_terrain_02_diff_4k.jpg" id="1_iacna"]
+[ext_resource type="Texture2D" uid="uid://bxwrus0o50jow" path="res://Assets/World/rocky_terrain_02_disp_4k.png" id="2_uc036"]
+[ext_resource type="Texture2D" uid="uid://blv8y0d4wmhn6" path="res://Assets/World/rocky_terrain_02_spec_4k.png" id="3_dv8ie"]
+[ext_resource type="PackedScene" uid="uid://534h0q4xylf5" path="res://Kairos.tscn" id="4_uc036"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_uc036"]
+sky_top_color = Color(0, 0.454902, 0.686275, 1)
+sky_horizon_color = Color(0.464848, 0.572068, 0.622355, 1)
+ground_bottom_color = Color(0.15819, 0.132167, 0.101941, 1)
+ground_horizon_color = Color(0.464848, 0.572068, 0.622355, 1)
+
+[sub_resource type="Sky" id="Sky_dv8ie"]
+sky_material = SubResource("ProceduralSkyMaterial_uc036")
+
+[sub_resource type="Environment" id="Environment_pfv4s"]
+background_mode = 2
+sky = SubResource("Sky_dv8ie")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_pfv4s"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_31mi3"]
+albedo_texture = ExtResource("1_iacna")
+roughness_texture = ExtResource("3_dv8ie")
+normal_scale = 16.0
+heightmap_enabled = true
+heightmap_texture = ExtResource("2_uc036")
+uv1_scale = Vector3(10, 10, 10)
+uv1_triplanar = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_44f6d"]
+
+[node name="World" type="StaticBody3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_pfv4s")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+shadow_enabled = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1000, 0, 0, 0, 1, 0, 0, 0, 1000, 0, 0, 0)
+mesh = SubResource("BoxMesh_pfv4s")
+surface_material_override/0 = SubResource("StandardMaterial3D_31mi3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1000, 0, 0, 0, 1, 0, 0, 0, 1000, 0, 0, 0)
+shape = SubResource("BoxShape3D_44f6d")
+
+[node name="guy" parent="." instance=ExtResource("4_uc036")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.639961, 0)
